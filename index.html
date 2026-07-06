@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Notebook — Learn Matrices by Doing</title>
+<meta name="description" content="An interactive notebook-style game for learning matrix operations: addition, multiplication, transpose, determinants, inverses and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header__inner">
+    <div class="brand">
+      <span class="brand__mark">[ ]</span>
+      <div class="brand__text">
+        <h1>Matrix Notebook</h1>
+        <p>Learn matrices one problem at a time</p>
+      </div>
+    </div>
+    <div class="score-card">
+      <span class="score-card__label">Solved</span>
+      <span class="score-card__value" id="total-score">0</span>
+    </div>
+  </div>
+</header>
+
+<div class="app-layout">
+
+  <nav class="tabs" id="tabs" aria-label="Chapters">
+    <button class="tab" data-key="dims" style="--tab-color:#2B5FB0;">
+      <span class="tab__num">1</span>
+      <span class="tab__label">Reading Matrices</span>
+      <span class="tab__stamp" aria-hidden="true">★</span>
+    </button>
+    <button class="tab" data-key="addsub" style="--tab-color:#2F9E58;">
+      <span class="tab__num">2</span>
+      <span class="tab__label">Add &amp; Subtract</span>
+      <span class="tab__stamp" aria-hidden="true">★</span>
+    </button>
+    <button class="tab" data-key="scalar" style="--tab-color:#B0742B;">
+      <span class="tab__num">3</span>
+      <span class="tab__label">Scalar Multiply</span>
+      <span class="tab__stamp" aria-hidden="true">★</span>
+    </button>
+    <button class="tab" data-key="multiply" style="--tab-color:#C1443D;">
+      <span class="tab__num">4</span>
+      <span class="tab__label">Matrix Multiply</span>
+      <span class="tab__stamp" aria-hidden="true">★</span>
+    </button>
+    <button class="tab" data-key="transpose" style="--tab-color:#7A4FB0;">
+      <span class="tab__num">5</span>
+      <span class="tab__label">Transpose</span>
+      <span class="tab__stamp" aria-hidden="true">★</span>
+    </button>
+    <button class="tab" data-key="determinant" style="--tab-color:#2098A6;">
+      <span class="tab__num">6</span>
+      <span class="tab__label">Determinants</span>
+      <span class="tab__stamp" aria-hidden="true">★</span>
+    </button>
+    <button class="tab" data-key="inverse" style="--tab-color:#B0508A;">
+      <span class="tab__num">7</span>
+      <span class="tab__label">Inverse (2×2)</span>
+      <span class="tab__stamp" aria-hidden="true">★</span>
+    </button>
+    <button class="tab tab--boss" data-key="system" style="--tab-color:#6B7D2B;">
+      <span class="tab__num">8</span>
+      <span class="tab__label">Boss: Solve a System</span>
+      <span class="tab__stamp" aria-hidden="true">★</span>
+    </button>
+  </nav>
+
+  <main class="page">
+    <div class="page__head">
+      <h2 id="chapter-title">Reading Matrices</h2>
+      <p id="chapter-blurb">Warm up by finding a matrix's size and picking out entries.</p>
+      <div class="progress-dots" id="progress-dots" aria-label="Correct-answer streak"></div>
+    </div>
+
+    <div class="stage" id="stage"></div>
+
+    <div class="controls">
+      <button id="check-btn" class="btn btn--primary">Check answer</button>
+      <button id="hint-btn" class="btn btn--ghost">Show hint</button>
+      <button id="skip-btn" class="btn btn--ghost">New problem</button>
+    </div>
+
+    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+
+    <div class="hint-bubble" id="hint-bubble">
+      <p id="hint-text"></p>
+    </div>
+  </main>
+</div>
+
+<button id="formulas-btn" class="formulas-fab" aria-expanded="false" aria-controls="formulas-drawer">
+  Formula sheet
+</button>
+
+<aside class="drawer" id="formulas-drawer" aria-hidden="true">
+  <div class="drawer__head">
+    <h3>Quick reference</h3>
+    <button id="drawer-close" aria-label="Close formula sheet">✕</button>
+  </div>
+  <div class="drawer__body">
+    <div class="ref">
+      <h4>Size</h4>
+      <p>A matrix with r rows and c columns is called an "r × c" matrix. The entry in row i, column j is written aᵢⱼ.</p>
+    </div>
+    <div class="ref">
+      <h4>Add / Subtract</h4>
+      <p>Only works for matrices of the same size. Add or subtract entries in matching positions: (A ± B)ᵢⱼ = Aᵢⱼ ± Bᵢⱼ.</p>
+    </div>
+    <div class="ref">
+      <h4>Scalar multiply</h4>
+      <p>Multiply every entry by the scalar: (kA)ᵢⱼ = k·Aᵢⱼ.</p>
+    </div>
+    <div class="ref">
+      <h4>Matrix multiply</h4>
+      <p>A (m×n) times B (n×p) gives an m×p result. Entry (i,j) = row i of A · column j of B (multiply matching entries, then add).</p>
+    </div>
+    <div class="ref">
+      <h4>Transpose</h4>
+      <p>Aᵀ flips rows into columns: (Aᵀ)ᵢⱼ = Aⱼᵢ. An m×n matrix becomes n×m.</p>
+    </div>
+    <div class="ref">
+      <h4>Determinant (2×2)</h4>
+      <p>For [[a,b],[c,d]]: det(A) = ad − bc.</p>
+    </div>
+    <div class="ref">
+      <h4>Determinant (3×3)</h4>
+      <p>Expand along the top row: a₁₁M₁₁ − a₁₂M₁₂ + a₁₃M₁₃, where Mᵢⱼ is the 2×2 determinant left after removing row i and column j.</p>
+    </div>
+    <div class="ref">
+      <h4>Inverse (2×2)</h4>
+      <p>If det(A) ≠ 0: A⁻¹ = (1/det A) · [[d, −b], [−c, a]].</p>
+    </div>
+    <div class="ref">
+      <h4>Solving Av = b</h4>
+      <p>If A is invertible, v = A⁻¹b. Two equations, two unknowns — solve by substitution, elimination, or the inverse.</p>
+    </div>
+  </div>
+</aside>
+
+<div class="scrim" id="scrim"></div>
+
+<script src="assets/script.js"></script>
+</body>
+</html>
